@@ -1,0 +1,82 @@
+:root{--tinta:#0f3d2c;--papel:#dfe9cb;--menta:#b9d3a4;--sello:#dc3a20;--oro:#ffd04a;--crema:#fdf6dc;color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{font:500 16px/1.4 Archivo,system-ui,sans-serif;color:var(--tinta);background:var(--papel);user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+#camara,#lienzo,#lienzo canvas,#app,#billete{position:fixed;inset:0;width:100%;height:100%}
+#camara{object-fit:cover;background:#8fb8b0}
+#lienzo canvas{display:block}
+#app{touch-action:none}
+body:not(:has(#app[data-pantalla=inicio])) #billete{visibility:hidden}
+h1,h2,.fuerte,#aviso,#codigoVer,#metaValor,#armaNombre{font-family:"Alfa Slab One",Georgia,serif;font-weight:400}
+h1{font-size:clamp(40px,12.5vw,76px);line-height:.95;margin:0}
+h2{font-size:32px;line-height:1.05;margin:0}h3{font-size:16px;margin:8px 0 0}p{margin:0}
+button,input,select{font:700 16px/1.2 Archivo,system-ui,sans-serif;color:inherit;border-radius:6px;min-height:46px}
+button{border:2px solid var(--tinta);background:transparent;padding:8px 12px;cursor:pointer}
+button:active{transform:translateY(2px)}
+.fuerte{background:var(--sello);border-color:var(--sello);color:#fff;font-size:21px;font-weight:400;min-height:56px}
+:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+input:not([type=checkbox]),select{width:100%;border:2px solid var(--tinta);background:#fff;padding:8px 10px;margin-top:4px}
+label{display:block;font-weight:700;font-size:14px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:22px;height:22px;min-height:0;accent-color:var(--tinta)}
+.pantalla{position:absolute;inset:0;overflow-y:auto;touch-action:pan-y;padding:max(18px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom))}
+#inicio{display:flex;flex-direction:column;gap:10px;max-width:560px;margin:auto}
+#lema{margin-top:10px;font-size:16px;max-width:36ch}
+#hueco{flex:1 0 190px}
+.mandos{display:grid;gap:10px;background:var(--tinta);color:var(--crema);margin:0 -18px -16px;padding:16px 18px max(16px,env(safe-area-inset-bottom))}
+.mandos button:not(.fuerte){border-color:var(--menta)}
+.mandos input,.mandos select{color:var(--tinta)}
+#dificultad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#dificultad button{padding:7px 2px;font-size:15px;display:grid;gap:2px;place-items:center}
+#dificultad small{font-weight:500;font-size:13px;line-height:1.1}
+#dificultad [aria-checked=true]{background:var(--oro);border-color:var(--oro);color:var(--tinta)}
+.par{display:grid;grid-template-columns:2fr 3fr;gap:8px}
+summary{min-height:32px;padding:5px 0;font-weight:700;cursor:pointer}details label{margin-bottom:8px}
+#nota:empty,#salaNota:empty{display:none}
+#salaNota{color:#a82410;font-weight:700}
+.panel{display:grid;place-items:center;background:#0f3d2c99}
+.hoja{width:100%;max-width:440px;background:var(--papel);padding:22px 18px;display:grid;gap:12px;border-radius:10px;border:3px double var(--tinta);outline:6px solid var(--papel)}
+#formUnir,#salaDentro{display:grid;gap:12px}
+#codigo{font:400 30px "Alfa Slab One",Georgia,serif;text-transform:uppercase;letter-spacing:.18em;text-align:center}
+#invitacion{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center;font-size:15px}
+#qr{background:#fff;padding:6px;border-radius:6px}#qr svg{display:block;width:100%;height:auto}
+#codigoVer{font-size:29px;letter-spacing:.05em}#compartir{margin-top:8px;width:100%}
+ul{list-style:none;margin:0;padding:0}#jugadores li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #0f3d2c55;font-weight:700}
+#jugadores span{font-weight:500}
+
+#hud{position:absolute;inset:0;color:var(--crema);pointer-events:none;--s:0 1px 3px #000c,0 0 10px #0006;text-shadow:var(--s)}
+#hud button{pointer-events:auto}
+#arriba{position:absolute;inset:max(10px,env(safe-area-inset-top)) 10px auto;display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px;max-width:640px;margin:auto}
+#meta{background:var(--papel);color:var(--tinta);text-shadow:none;border-radius:6px;padding:7px 10px 9px;border:3px double var(--tinta)}
+#meta.jefe{background:var(--sello);color:#fff;border-color:#fff}
+.fila{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-weight:800;font-size:14px}#meta .fila{flex-wrap:wrap;gap:0 8px}#metaNombre{font:400 18px/1.15 "Alfa Slab One",Georgia,serif}#metaValor{font-family:Archivo,sans-serif;font-weight:800;font-size:15px;white-space:nowrap}
+.barra{height:12px;background:#0f3d2c38;border-radius:3px;overflow:hidden;margin-top:4px}
+.barra i{display:block;height:100%;width:100%;transform-origin:left;background:#23824f;transition:transform .2s}
+#meta.jefe .barra{background:#0004}#meta.jefe i{background:var(--oro)}
+#pausa{border:0;background:#0f3d2cdd;color:var(--crema);padding:0;display:grid;place-items:center;height:48px}
+#vida{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-weight:800;font-size:14px}
+#vida .barra,#cobro .barra{margin:0;background:#0009;border:2px solid var(--crema);height:15px}#vida i{background:#ff5a40}
+#cobro{grid-column:1/-1;text-align:center;font-weight:800;font-size:18px;color:#fff}#cobro .barra{height:20px;margin-top:4px}#cobro i{background:var(--oro)}
+#aviso{position:absolute;top:27%;left:12px;right:12px;text-align:center;font-size:clamp(26px,8vw,46px);line-height:1.05;opacity:0;text-shadow:0 3px 0 #0f3d2c,0 0 16px #0009}
+#aviso small{display:block;font:800 17px/1.3 Archivo,sans-serif;margin-top:6px}
+#aviso.ver{animation:aviso 2.6s both}
+@keyframes aviso{0%{opacity:0;transform:scale(.7)}10%{opacity:1;transform:scale(1.05)}16%,80%{opacity:1;transform:none}100%{opacity:0}}
+.flecha{position:absolute;top:46%;width:30px;fill:var(--sello);stroke:#fff;stroke-width:2.5}#izq{left:8px}#der{right:8px}
+.flecha{animation:late .7s infinite alternate}@keyframes late{to{opacity:.45}}
+#textos b{position:absolute;left:0;top:0;font:400 21px "Alfa Slab One",Georgia,serif;color:var(--oro);white-space:nowrap;animation:sube 1s ease-out both}
+#textos b.equipo{color:#9dfce0}#textos b.malo{color:#ff9a85}
+@keyframes sube{from{margin-top:0;opacity:1}70%{opacity:1}to{margin-top:-80px;opacity:0}}
+#mordida{position:absolute;inset:0;box-shadow:inset 0 0 90px 30px #dc3a20;opacity:0}#mordida.ver{animation:mord .5s}@keyframes mord{from{opacity:1}}
+#abajo{position:absolute;inset:auto 10px max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:84px minmax(0,1fr) 84px;align-items:end;gap:6px}
+#radar{width:84px;height:84px}
+#equipo{font-size:13px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+#arma{text-align:center;display:grid;justify-items:center;gap:4px;font-size:13px;font-weight:700}#personaje{font:400 24px/1 "Alfa Slab One",Georgia,serif;color:var(--oro)}#armaNombre{font-size:15px;line-height:1.1}
+#pasos{display:flex;gap:5px}#pasos i{width:16px;height:16px;border-radius:50%;border:2px solid var(--crema);background:#0007}#pasos i.si{background:var(--oro)}
+#tocaEntrar{position:absolute;inset:0;border:0;border-radius:0;background:#0f3d2cd9;color:var(--crema);display:grid;place-content:center;gap:8px}#tocaEntrar b{font:400 34px "Alfa Slab One",Georgia,serif}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}dt{font-size:13px;font-weight:700}dd{margin:0;font:400 20px "Alfa Slab One",Georgia,serif}
+#gastos{display:grid;gap:7px}#gastos div{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:14px;font-weight:700}#gastos i{grid-column:1/-1;height:9px;background:var(--sello);border-radius:2px}
+#leccion{font-weight:800;font-size:17px}
+@media(min-width:900px) and (min-height:560px){#inicio{margin:0 auto}}
+@media(max-height:680px){#hueco{flex-basis:150px}h1{font-size:38px}#lema{font-size:15px}}
+@media(orientation:landscape) and (max-height:520px){#inicio{max-width:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;padding-bottom:0}#hueco{grid-row:2}.mandos{grid-row:1/3;grid-column:2;align-content:center;margin:-18px -18px 0 0}}
+@media(prefers-reduced-motion:reduce){.flecha,#mordida.ver{animation:none}}
